@@ -1,6 +1,6 @@
-:imagesdir: https://github.com/sivu1/word2vec_study/master/images
+:imagesdir: https://github.com/sivu1/word2vec_study/blob/master/images
 
-== Study of word vectors
+= Study of word vectors
 
 To study about word2vec and doc2vec models, emotion classification from text is considered as use case scenario. The six basic emotions Happy, Sad, Anger, Fear, Surprise and disgust are considered in addition to emotionless(none) condition. Word2vec and Doc2vec methods are employed to obtain feature vectors from the text sentences. Python has nice modules for NLP and ML models, also https://radimrehurek.com/gensim[gensim] is used for word vector models.
 
@@ -17,39 +17,40 @@ Selected files from http://www.cls.informatik.uni-leipzig.de[wortschatz] are use
 
 Training and test data for emotion classification is generated from the raw twitter dataset by automatic labeling based on the hashtags.
 
-=== 1) Preprocessing the raw data and generation of vector models:
+== Preprocessing the raw data and generation of vector models:
 The raw data containing stop words, numbers, obscene words, unwanted characters are preprocessed and the vectors are generated from the processed data.
 
-image:preprocessing.png[Preprocessing steps]
+image:preprocessing.png[width="300", height="200", Preprocessing steps]
 
 `vector_model_generation.py` explains the steps used in the process.
 It makes use of processing functions in `dataprocessing.py` for preprocessing and `modeltrainer.py` for generating vector models. The generated vector models are saved with `.model` extension.
 
-=== 2) Word cloud representation of hashtags:
+== Word cloud representation of hashtags:
 To easily visualise the hashtags present in the twitter data, word clouds are used.
 The script `hashtag_cloud.py` outputs a word cloud graph from randomly sampled hashtags using `extracthashtags.py`
 
-image:word_cloud.png[word cloud]
+image:word_cloud.png[width="650", height="650", word cloud]
 
-=== 3) Analogy based evaluation for vector models:
+== Analogy based evaluation for vector models:
 To test the goodness of the feature vectors generated in step 1, they are evaluated against some analogy based questions. The script `analogy_test.py` evaluates the model for odd one out using `doesnt_match_eval.txt`, semantic analogy using `semantic_eval.txt` and opposite semantic analogy using `opposite_eval.txt`. The relations among certain words could also be visualised with the help of `word_relations.py`
 
-image:countries_capitals.png[countries and capitals]
-image:oddoneout.png[odd one out]
+image:countries_capitals.png[width="650", height="650", countries and capitals]
+image:oddoneout.png[width="650", height="650", odd one out]
 
-=== 5) Generate training and test dataset for the classification:
+== Generate training and test dataset for the classification:
 The automatic labeling of the twitter dataset based on the hashtags in the tweets is applied in `extractlabeledtweets.py` and from the tweets and the hashtags belonging to each emotional category, the training and test data are generated using `generate_training_data.py`.
 The root emotions from which the derived emotions are generated are in `emotionslist.py`
 
-image:automaticclassification.png[Automatic classification]
+image:automaticclassification.png[width="800", height="800", Automatic classification]
 
-=== 4) Data visualisation of vectors using PCA and TSNE:
+== Data visualisation of vectors using PCA and TSNE:
 Feature vectors for sentences are computed both using Word2vec and Doc2vec models. In Word2vec, CBOW and SG models are used and in Doc2vec, DBOW and DM models are used. For document vectors, each sentence is directly represented by single feature vector and in case of word vectors, all the word vectors in a sentence are summed up and used as a single feature vector. To get a visualisation of the vectors being dealt with, those vectors are randomly sampled and visualised using PCA and TSNE using `tsneplots.py`.
 
 image:cbow_word_pca.png[CBOW model using PCA]
 image:cbow_word_2dtsne.png[CBOW model using TSNE]
 
-=== 6) Evaluation of vector models on the datasets applied.
+== Evaluation of vector models on the datasets applied.
 The evaluation of vector models for emotion classification is done both on twitter and wikipedia datasets, where the feature vectors are generated from word2vec and doc2vec with variations in CBOW, SG, DM and DBOW models. Thus, all the 8 models are compared using ROC curves.
-As the dataset is biased for some classes, sampling based on clustering is applied to test for the unbiased dataset in `evaluation_unbiased_dataset.py`. It is best to test with 80-20 Train Test ratio than the provided annotated test file `evaluation_sents.csv`
-image:twt_wiki_8020_roc.png[ROC curve]
+As the dataset is biased for some classes, sampling based on clustering is applied to test for the unbiased dataset in `evaluation_unbiased_dataset.py`. It is best to test with 80-20 Train Test ratio than the provided annotated test file `evaluation_sents.csv`.
+
+image:twt_wiki_8020_roc.png[width="650", height="650", ROC curve]
